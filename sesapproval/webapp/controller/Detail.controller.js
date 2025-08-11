@@ -1,0 +1,239 @@
+sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/ui/model/json/JSONModel", "lion/ses/approval/sesapproval/model/formatter",
+	"sap/m/MessageToast", "sap/m/MessageBox"
+], function (e, t, i, o, n) {
+	"use strict";
+	return e.extend("lion.ses.approval.sesapproval.controller.Detail", {
+		formatter: i,
+		onInit: function () {
+			var e = new t({
+				busy: false,
+				delay: 0,
+				lineItemListTitle: this.getResourceBundle().getText("detailLineItemTableHeading"),
+				message:""
+			});
+			this.getRouter().getRoute("object").attachPatternMatched(this._onObjectMatched, this);
+			this.setModel(e, "detailView");
+			this.getOwnerComponent().getModel().metadataLoaded().then(this._onMetadataLoaded.bind(this))
+		},
+		onShareEmailPress: function () {
+			var e = this.getModel("detailView");
+			sap.m.URLHelper.triggerEmail(null, e.getProperty("/shareSendEmailSubject"), e.getProperty("/shareSendEmailMessage"))
+		},
+		onApprove: function (e) {
+			var t = !!this.getView().$().closest(".sapUiSizeCompact").length;
+		/*	n.show("Do you want to Approve Invoice?", {
+				title: "Approve",
+				actions: [n.Action.OK, n.Action.CANCEL],
+				onClose: this.onApproveAction.bind(this),
+				styleClass: t ? "sapUiSizeCompact" : ""
+			})*/
+			var box = new sap.m.VBox({
+      items: [
+        new sap.m.Text({
+          text: "Do you want to Approve Invoice?"
+        }),
+        new sap.m.TextArea({
+          value: '{/message}',
+          width:'100%',
+          growing:true
+        }).addStyleClass('textarea')
+      ]
+    });
+    box.setModel(this.getModel('detailView'));
+  
+			n.show(box, {
+				title: "Approve",
+				actions: [n.Action.OK, n.Action.CANCEL],
+				onClose: this.onApproveAction.bind(this),
+				styleClass: t ? "sapUiSizeCompact" : ""
+			})
+		},
+		onApproveAction: function (e) {
+			debugger
+			if (e === "OK") {
+				var t = this;
+				var i = this.getView().getModel();
+				i.callFunction("/ApplyDecision", {
+					method: "POST",
+					urlParameters: {
+						WorkItemID: this.workitemid,
+						DecisionKey: "001",
+						Comment: this.getModel("detailView").getProperty("/message")
+					},
+					success: function (e, i) {
+						if (e.ActionsSuccessfull === "X") {
+							o.show("Vendor Invoice Approved");
+							t.getRouter().navTo("master", true);
+							var r = t.getOwnerComponent();
+							var s = r.oListSelector._oList;
+							var a = s.getBinding("items");
+							a.refresh(true)
+						} else {
+							n.error(e.MsgToUsr)
+						}
+					},
+					error: function (e) {
+						n.error("Error Occured")
+					}
+				})
+				t.getModel("detailView").setProperty("/message","");
+			}
+		},
+		onReject: function (e) {
+			var t = !!this.getView().$().closest(".sapUiSizeCompact").length;
+		/*	n.show("Do you want to Reject Invoice?", {
+				title: "Reject",
+				actions: [n.Action.OK, n.Action.CANCEL],
+				onClose: this.onRejectAction.bind(this),
+				styleClass: t ? "sapUiSizeCompact" : ""
+			})*/
+			
+						var box = new sap.m.VBox({
+      items: [
+        new sap.m.Text({
+          text: "Do you want to Reject Invoice?"
+        }),
+        new sap.m.TextArea({
+          value: '{/message}',
+           width:'100%',
+          growing:true
+        }).addStyleClass('textarea')
+      ]
+    });
+     box.setModel(this.getModel('detailView'));
+    
+    n.show(box, {
+				title: "Reject",
+				actions: [n.Action.OK, n.Action.CANCEL],
+				onClose: this.onRejectAction.bind(this),
+				styleClass: t ? "sapUiSizeCompact" : ""
+			})
+    
+    
+		},
+		onRejectAction: function (e) {
+			if (e === "OK") {
+				var t = this;
+				var i = this.getView().getModel();
+				i.callFunction("/ApplyDecision", {
+					method: "POST",
+					urlParameters: {
+						WorkItemID: this.workitemid,
+						DecisionKey: "002",
+						Comment: this.getModel("detailView").getProperty("/message")
+					},
+					success: function (e, i) {
+						if (e.ActionsSuccessfull === "X") {
+							o.show("Vendor Invoice Rejected");
+							t.getRouter().navTo("master", true);
+							var r = t.getOwnerComponent();
+							var s = r.oListSelector._oList;
+							var a = s.getBinding("items");
+							a.refresh(true)
+						} else {
+							n.error(e.MsgToUsr)
+						}
+					},
+					error: function (e) {
+						n.error("Error Occured")
+					}
+				})
+					t.getModel("detailView").setProperty("/message","");
+			}
+		},
+		onforward: function (e) {},
+		onAttchDownload: function (e) {
+			var t = e.getParameter("listItem").getBindingContext().getPath();
+			var i = this.getModel();
+			window.open("/sap/opu/odata/sap/ZMIR7_WF_APRVL_SRV" + t + "/$value")
+		},
+		onShareInJamPress: function () {
+			var e = this.getModel("detailView"),
+				t = sap.ui.getCore().createComponent({
+					name: "sap.collaboration.components.fiori.sharing.dialog",
+					settings: {
+						object: {
+							id: location.href,
+							share: e.getProperty("/shareOnJamTitle")
+						}
+					}
+				});
+			t.open()
+		},
+		onListUpdateFinished: function (e) {
+			var t, i = e.getParameter("total"),
+				o = this.getModel("detailView");
+			if (this.byId("lineItemsList").getBinding("items").isLengthFinal()) {
+				if (i) {
+					t = this.getResourceBundle().getText("detailLineItemTableHeadingCount", [i])
+				} else {
+					t = this.getResourceBundle().getText("detailLineItemTableHeading")
+				}
+				o.setProperty("/lineItemListTitle", t)
+			}
+		},
+		_onObjectMatched: function (e) {
+			var t = e.getParameter("arguments").objectId;
+			this.workitemid = t;
+			this.getModel().metadataLoaded().then(function () {
+				var e = this.getModel().createKey("WorkflowTaskCollectionSet", {
+					WorkitemID: t
+				});
+				this._bindView("/" + e + "/HeaderDetailsNav")
+			}.bind(this))
+		},
+		_bindView: function (e) {
+			var t = this.getModel("detailView");
+			t.setProperty("/busy", false);
+			this.getView().bindElement({
+				path: e,
+				parameters: {
+					expand: "HeaderItemsNav,HeaderAttchNav,HeaderNotesNav"
+				},
+				events: {
+					change: this._onBindingChange.bind(this),
+					dataRequested: function () {
+						t.setProperty("/busy", true)
+					},
+					dataReceived: function () {
+						t.setProperty("/busy", false)
+					}
+				}
+			})
+		},
+		_onBindingChange: function () {
+			var e = this.getView(),
+				t = e.getElementBinding();
+			if (!t.getBoundContext()) {
+				this.getRouter().getTargets().display("detailObjectNotFound");
+				this.getOwnerComponent().oListSelector.clearMasterListSelection();
+				return
+			}
+			var i = t.getPath();
+			var o = i.substring(0, i.lastIndexOf("/"));
+			var n = this.getResourceBundle(),
+				r = e.getModel().getObject(o),
+				s = r.WorkitemID,
+				a = r.InvoiceNo,
+				l = this.getModel("detailView");
+			this.getOwnerComponent().oListSelector.selectAListItem(o);
+			l.setProperty("/saveAsTileTitle", n.getText("shareSaveTileAppTitle", [a]));
+			l.setProperty("/shareOnJamTitle", a);
+			l.setProperty("/shareSendEmailSubject", n.getText("shareSendEmailObjectSubject", [s]));
+			l.setProperty("/shareSendEmailMessage", n.getText("shareSendEmailObjectMessage", [a, s, location.href]))
+		},
+		_onMetadataLoaded: function () {
+			var e = this.getView().getBusyIndicatorDelay(),
+				t = this.getModel("detailView"),
+				i = this.byId("lineItemsList"),
+				o = i.getBusyIndicatorDelay();
+			t.setProperty("/delay", 0);
+			t.setProperty("/lineItemTableDelay", 0);
+			i.attachEventOnce("updateFinished", function () {
+				t.setProperty("/lineItemTableDelay", o)
+			});
+			t.setProperty("/busy", true);
+			t.setProperty("/delay", e)
+		}
+	})
+});

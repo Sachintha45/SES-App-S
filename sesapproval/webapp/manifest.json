@@ -82,27 +82,57 @@
         "viewType": "XML",
         "async": true,
         "viewPath": "lion.ses.approval.sesapproval.view",
-        "controlAggregation": "pages",
-        "controlId": "app",
-        "clearControlAggregation": false
+        "controlAggregation": "detailPages",
+        "controlId": "idAppControl",
+        "bypassed": {
+					"target": [
+						"master",
+						"notFound"
+					]
+				}
       },
       "routes": [
         {
-          "name": "RouteMainView",
-          "pattern": ":?query:",
+          "pattern": "",
+          "name": "master",
           "target": [
-            "TargetMainView"
-          ]
-        }
+						"object",
+						"master"
+					]
+        },
+        {
+					"pattern": "WorkflowTaskCollectionSet/{objectId}",
+					"name": "object",
+					"target": [
+						"master",
+						"object"
+					]
+				}
       ],
       "targets": {
-        "TargetMainView": {
-          "viewType": "XML",
-          "transition": "slide",
-          "clearControlAggregation": false,
-          "viewId": "MainView",
-          "viewName": "MainView"
-        }
+        "master": {
+					"viewName": "Master",
+					"viewLevel": 1,
+					"viewId": "master",
+					"controlAggregation": "masterPages"
+				},
+				"object": {
+					"viewName": "Detail",
+					"viewId": "detail",
+					"viewLevel": 2
+				},
+				"detailObjectNotFound": {
+					"viewName": "DetailObjectNotFound",
+					"viewId": "detailObjectNotFound"
+				},
+				"detailNoObjectsAvailable": {
+					"viewName": "DetailNoObjectsAvailable",
+					"viewId": "detailNoObjectsAvailable"
+				},
+				"notFound": {
+					"viewName": "NotFound",
+					"viewId": "notFound"
+				}
       }
     },
     "rootView": {

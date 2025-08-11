@@ -1,0 +1,113 @@
+<mvc:View controllerName="lion.ses.approval.sesapproval.controller.Detail" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:semantic="sap.m.semantic"
+	xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:f="sap.ui.layout.form">
+	<semantic:DetailPage id="page" navButtonPress="onNavBack" showNavButton="{device>/system/phone}" title="{i18n>detailTitle}"
+		busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+		<semantic:content>
+			<!-- <ObjectHeader id="objectHeader" title="{SupplierName}" number="{ parts:[{path:'Value'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+				numberUnit="{Currency}">
+				<attributes>
+					<ObjectAttribute text="{CreatedByName}"/>
+					<ObjectAttribute text="Substitute for {SubstitutingForName}" visible="{path:'SubstitutingForName',formatter:'.formatter.isSubstitution'}"/>
+				</attributes>
+				<statuses>
+					<ObjectStatus
+						text="{path:'WiCreatedAt',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
+				</statuses>
+			</ObjectHeader>
+			<IconTabBar id="iconTabBar">
+				<items>
+					<IconTabFilter id="iconTabBarFilter1" icon="sap-icon://hint" tooltip="{i18n>detailIconTabBarInfo}">
+						<f:SimpleForm id="sf1" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
+							emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Label text="Invoice"/>
+								<Text text="{InvoiceNo} - {FiscalYear}"/>
+								<Label text="Invoice Date"/>
+								<Text text="{path:'InvoiceDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
+								<Label text="Posting Date"/>
+								<Text text="{path:'PostingDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
+								<Label text="Purchase Order"/>
+								<Text text="{PoNumber}"/>
+								<Label text="Reference"/>
+								<Text text="{Reference}"/>
+								<Label text="Account Assignment"/>
+								
+								<Text visible="{= ${InternalOrder} === '' }" text="{CostCenterName} ({CostCenter}) \n {GLText} ({GLAccNo})"/>
+								<Text visible="{= ${InternalOrder} !== '' }" text="{CostCenterName} ({CostCenter}) \n {GLText} ({GLAccNo}) \n {InternalText} ({InternalOrder})"/>
+							
+								
+							
+								<Label text="Company Code"/>
+								<Text text="{CompanyName} ({CompanyCode})"/>
+								<Label text="Last Approved By"/>
+								<Text text="{LastApprover}"/>
+							</f:content>
+						</f:SimpleForm>
+					</IconTabFilter>
+					<IconTabFilter id="iconTabBarFilter2" visible="{= ${NumOfAttch} > 0 }" count="{NumOfAttch}" icon="sap-icon://attachment"
+						tooltip="{i18n>detailIconTabBarAttachments}">
+						<content>
+							<List id="itemlist" mode="SingleSelectMaster" class="sapUiResponsiveMargin" width="auto" items="{ path : 'HeaderAttchNav' }"
+								selectionChange="onAttchDownload">
+								<items>
+									<StandardListItem title="{FileName}" description="{FileSize} KB" icon="sap-icon://pdf-attachment" iconDensityAware="false" iconInset="true"
+										type="Navigation"/>
+								</items>
+							</List>
+						</content>
+					</IconTabFilter>
+					<IconTabFilter id="iconTabBarFilter3" visible="{= ${NumOfNotes} > 0 }" count="{NumOfNotes}" icon="sap-icon://notes"
+						tooltip="{i18n>detailIconTabBarNotes}">
+						<content>
+							<List items="{ path : 'HeaderNotesNav' }">
+								<FeedListItem sender="{CreatedByName}" icon="{AuthorPicUrl}" senderPress="onPress" iconPress="onPress" iconDensityAware="false"
+									info="Approve Vendor Invoices "
+									timestamp="{ path:'CreatedAt', type: 'sap.ui.model.type.DateTime', formatOptions: { relative: true, relativeScale: 'auto', relativeStyle: 'wide' } }"
+									text="{Text}" convertLinksToAnchorTags="All" actions="{path: 'Actions', templateShareable: false}"></FeedListItem>
+							</List>
+						</content>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+			<Table id="lineItemsList" width="auto" items="{HeaderItemsNav}" updateFinished="onListUpdateFinished"
+				noDataText="{i18n>detailLineItemTableNoDataText}" busyIndicatorDelay="{detailView>/lineItemTableDelay}" class="sapUiResponsiveMargin">
+				<headerToolbar>
+					<Toolbar id="lineItemsToolbar">
+						<Title id="lineItemsHeader" text="{detailView>/lineItemListTitle}"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column>
+						<Text text="Description"/>
+					</Column>
+					<Column>
+						<Text text="Plant"/>
+					</Column>
+					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Right">
+						<Text text="Quantity"/>
+					</Column>
+					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Right">
+						<Text text="Amount"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<ObjectIdentifier title="{PoText}"/>
+							<Text text="{PlantName} ({Plant})"/>
+							<ObjectNumber number="{Quantity}" unit="{Unit}"/>
+							<ObjectNumber number="{ parts:[{path:'Value'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+								unit="{Currency}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table> -->
+		</semantic:content>
+		<semantic:positiveAction>
+			<semantic:PositiveAction text="Approve" press="onApprove"/>
+		</semantic:positiveAction>
+		<semantic:negativeAction>
+			<semantic:NegativeAction text="Reject" press="onReject"/>
+		</semantic:negativeAction>
+	</semantic:DetailPage>
+</mvc:View>
