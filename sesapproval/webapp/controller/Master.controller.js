@@ -88,8 +88,8 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			this._updateFilterBar(s.join(", "));
 			this._applyFilterSearch()
 		},
-		onSelectionChange: function (t) {
-			this._showDetail(t.getParameter("listItem") || t.getSource())
+		onSelectionChange: function (oEvent) {
+			this._showDetail(oEvent.getParameter("listItem") ||oEvent.getSource())
 		},
 		onBypassed: function () {
 			this._oList.removeSelections(true)
@@ -141,10 +141,11 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 				this.getRouter().getTargets().display("detailNoObjectsAvailable")
 			}.bind(this))
 		},
-		_showDetail: function (t) {
+		_showDetail: function (oListItem) {
 			var e = !a.system.phone;
 			this.getRouter().navTo("object", {
-				objectId: t.getBindingContext().getProperty("WorkitemID")
+				objectId1: oListItem.getBindingContext().getProperty("WorkitemID"),
+				objectId2: oListItem.getBindingContext().getProperty("SesNumber"),
 			}, e)
 		},
 		_updateListItemCount: function (t) {

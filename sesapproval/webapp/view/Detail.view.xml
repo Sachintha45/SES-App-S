@@ -3,15 +3,15 @@
 	<semantic:DetailPage id="page" navButtonPress="onNavBack" showNavButton="{device>/system/phone}" title="{i18n>detailTitle}"
 		busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
 		<semantic:content>
-			<!-- <ObjectHeader id="objectHeader" title="{SupplierName}" number="{ parts:[{path:'Value'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+			<ObjectHeader id="objectHeader" title="{SupplierName}" number="{ parts:[{path:'NetValue'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
 				numberUnit="{Currency}">
 				<attributes>
-					<ObjectAttribute text="{CreatedByName}"/>
+					<ObjectAttribute text="{CreatedByID}"/>
 					<ObjectAttribute text="Substitute for {SubstitutingForName}" visible="{path:'SubstitutingForName',formatter:'.formatter.isSubstitution'}"/>
 				</attributes>
 				<statuses>
 					<ObjectStatus
-						text="{path:'WiCreatedAt',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
+						text="{path:'WICreatedAt',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
 				</statuses>
 			</ObjectHeader>
 			<IconTabBar id="iconTabBar">
@@ -20,34 +20,27 @@
 						<f:SimpleForm id="sf1" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
 							emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
 							<f:content>
-								<Label text="Invoice"/>
-								<Text text="{InvoiceNo} - {FiscalYear}"/>
-								<Label text="Invoice Date"/>
-								<Text text="{path:'InvoiceDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
+								<Label text="Service Entry Sheet"/>
+								<Text text="{SesNumber}"/>
+								<Label text="Purchase Order Item"/>
+								<Text text="{PONumber}/{POLineItem}"/>
+								<Label text="Short Text"/>
+								<Text text="{ShortText}"/>
+								<Label text="Document Date"/>
+								<Text text="{path:'DocumentDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
 								<Label text="Posting Date"/>
 								<Text text="{path:'PostingDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
-								<Label text="Purchase Order"/>
-								<Text text="{PoNumber}"/>
-								<Label text="Reference"/>
-								<Text text="{Reference}"/>
-								<Label text="Account Assignment"/>
-								
-								<Text visible="{= ${InternalOrder} === '' }" text="{CostCenterName} ({CostCenter}) \n {GLText} ({GLAccNo})"/>
-								<Text visible="{= ${InternalOrder} !== '' }" text="{CostCenterName} ({CostCenter}) \n {GLText} ({GLAccNo}) \n {InternalText} ({InternalOrder})"/>
-							
-								
-							
 								<Label text="Company Code"/>
-								<Text text="{CompanyName} ({CompanyCode})"/>
-								<Label text="Last Approved By"/>
-								<Text text="{LastApprover}"/>
+								<Text text="{CompanyCode} "/>
+								<Label text="Long Text"/>
+								<Text text="{LongText}"/>
 							</f:content>
 						</f:SimpleForm>
 					</IconTabFilter>
-					<IconTabFilter id="iconTabBarFilter2" visible="{= ${NumOfAttch} > 0 }" count="{NumOfAttch}" icon="sap-icon://attachment"
+					<IconTabFilter id="iconTabBarFilter2" visible="{= ${NumberOfAttachments} > 0 }" count="{NumberOfAttachments}" icon="sap-icon://attachment"
 						tooltip="{i18n>detailIconTabBarAttachments}">
 						<content>
-							<List id="itemlist" mode="SingleSelectMaster" class="sapUiResponsiveMargin" width="auto" items="{ path : 'HeaderAttchNav' }"
+							<List id="itemlist" mode="SingleSelectMaster" class="sapUiResponsiveMargin" width="auto" items="{ path : 'NavHeaderToAttachments' }"
 								selectionChange="onAttchDownload">
 								<items>
 									<StandardListItem title="{FileName}" description="{FileSize} KB" icon="sap-icon://pdf-attachment" iconDensityAware="false" iconInset="true"
@@ -56,7 +49,7 @@
 							</List>
 						</content>
 					</IconTabFilter>
-					<IconTabFilter id="iconTabBarFilter3" visible="{= ${NumOfNotes} > 0 }" count="{NumOfNotes}" icon="sap-icon://notes"
+				<!--	<IconTabFilter id="iconTabBarFilter3" visible="{= ${NumOfNotes} > 0 }" count="{NumOfNotes}" icon="sap-icon://notes"
 						tooltip="{i18n>detailIconTabBarNotes}">
 						<content>
 							<List items="{ path : 'HeaderNotesNav' }">
@@ -66,10 +59,10 @@
 									text="{Text}" convertLinksToAnchorTags="All" actions="{path: 'Actions', templateShareable: false}"></FeedListItem>
 							</List>
 						</content>
-					</IconTabFilter>
+					</IconTabFilter> -->
 				</items>
 			</IconTabBar>
-			<Table id="lineItemsList" width="auto" items="{HeaderItemsNav}" updateFinished="onListUpdateFinished"
+			  <Table id="lineItemsList" width="auto" items="{NavHeaderToItem}" updateFinished="onListUpdateFinished"
 				noDataText="{i18n>detailLineItemTableNoDataText}" busyIndicatorDelay="{detailView>/lineItemTableDelay}" class="sapUiResponsiveMargin">
 				<headerToolbar>
 					<Toolbar id="lineItemsToolbar">
@@ -101,7 +94,7 @@
 						</cells>
 					</ColumnListItem>
 				</items>
-			</Table> -->
+			</Table> 
 		</semantic:content>
 		<semantic:positiveAction>
 			<semantic:PositiveAction text="Approve" press="onApprove"/>

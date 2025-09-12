@@ -145,7 +145,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 		onAttchDownload: function (e) {
 			var t = e.getParameter("listItem").getBindingContext().getPath();
 			var i = this.getModel();
-			window.open("/sap/opu/odata/sap/ZMIR7_WF_APRVL_SRV" + t + "/$value")
+			window.open("/sap/opu/odata/sap/ZSES_APPROVAL_SERVICES_SRV" + t + "/$value")
 		},
 		onShareInJamPress: function () {
 			var e = this.getModel("detailView"),
@@ -172,23 +172,28 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 				o.setProperty("/lineItemListTitle", t)
 			}
 		},
-		_onObjectMatched: function (e) {
-			var t = e.getParameter("arguments").objectId;
-			this.workitemid = t;
+		_onObjectMatched: function (oEvent) {
+			
+			var workitemid = oEvent.getParameter("arguments").objectId1;
+			var sesnumber = oEvent.getParameter("arguments").objectId2;
+			this.workitemid = workitemid;
+			this.sesnumber = sesnumber;
 			this.getModel().metadataLoaded().then(function () {
-				var e = this.getModel().createKey("WorkflowTaskCollectionSet", {
-					WorkitemID: t
+				var oKey = this.getModel().createKey("WorkflowTaskCollectionSet", {
+					WorkitemID: this.workitemid,
+					SesNumber:this.sesnumber
 				});
-				this._bindView("/" + e + "/HeaderDetailsNav")
+				this._bindView("/" + oKey + "/NavWorkItemToHeader")
 			}.bind(this))
 		},
-		_bindView: function (e) {
+		_bindView: function (entityPath) {
+					console.log("Hi");
 			var t = this.getModel("detailView");
 			t.setProperty("/busy", false);
 			this.getView().bindElement({
-				path: e,
+				path: entityPath,
 				parameters: {
-					expand: "HeaderItemsNav,HeaderAttchNav,HeaderNotesNav"
+					expand: "NavHeaderToItem,NavHeaderToAttachments"
 				},
 				events: {
 					change: this._onBindingChange.bind(this),

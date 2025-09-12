@@ -1,7 +1,7 @@
 sap.ui.define(["sap/ui/base/Object"], function (t) {
 	"use strict";
 	return t.extend("lion.ses.approval.sesapproval.controller.ListSelector", {
-		constructor: function () {
+	constructor: function () {
 			this._oWhenListHasBeenSet = new Promise(function (t) {
 				this._fnResolveListHasBeenSet = t
 			}.bind(this));
@@ -72,6 +72,6 @@ sap.ui.define(["sap/ui/base/Object"], function (t) {
 			this._oWhenListHasBeenSet.then(function () {
 				this._oList.removeSelections(true)
 			}.bind(this))
-		}
+		} 
 	})
 });

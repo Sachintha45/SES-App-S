@@ -5,9 +5,10 @@
 sap.ui.define([
         "sap/ui/core/UIComponent",
         "sap/ui/Device",
-        "lion/ses/approval/sesapproval/model/models"
+        "lion/ses/approval/sesapproval/model/models",
+        "lion/ses/approval/sesapproval/controller/ListSelector",
     ],
-    function (UIComponent, Device, models) {
+    function (UIComponent, Device, models,listSelector) {
         "use strict";
 
         return UIComponent.extend("lion.ses.approval.sesapproval.Component", {
@@ -22,6 +23,7 @@ sap.ui.define([
              */
             init: function () {
                 // call the base component's init function
+               this.oListSelector = new listSelector;
                 UIComponent.prototype.init.apply(this, arguments);
 
                 // enable routing

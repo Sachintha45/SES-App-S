@@ -101,7 +101,7 @@
 					]
         },
         {
-					"pattern": "WorkflowTaskCollectionSet/{objectId}",
+					"pattern": "WorkflowTaskCollectionSet/{objectId1}/{objectId2}",
 					"name": "object",
 					"target": [
 						"master",

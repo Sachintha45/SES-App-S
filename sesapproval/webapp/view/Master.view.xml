@@ -27,7 +27,7 @@
 						number="{ parts:[{path:'Value'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
 						 numberUnit="{Currency}">
 						<attributes>
-							<ObjectAttribute text="{InvoiceNo} {FiscalYear}"/>
+							<ObjectAttribute text="{SesNumber}"/>
 							<ObjectAttribute text="{CreatedByName}"/>
 							<ObjectAttribute text="Substitute for {SubstitutingForName}" visible="{path:'SubstitutingForName',formatter:'.formatter.isSubstitution'}"/>
 						</attributes>
