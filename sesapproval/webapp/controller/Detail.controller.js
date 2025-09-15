@@ -1,6 +1,6 @@
 sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/ui/model/json/JSONModel", "lion/ses/approval/sesapproval/model/formatter",
-	"sap/m/MessageToast", "sap/m/MessageBox"
-], function (e, t, i, o, n) {
+	"sap/m/MessageToast", "sap/m/MessageBox","sap/ui/Device"
+], function (e, t, i, o, n, a) {
 	"use strict";
 	return e.extend("lion.ses.approval.sesapproval.controller.Detail", {
 		formatter: i,
@@ -30,7 +30,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			var box = new sap.m.VBox({
       items: [
         new sap.m.Text({
-          text: "Do you want to Approve Invoice?"
+          text: "Do you want to Approve Service Entry Sheet?"
         }),
         new sap.m.TextArea({
           value: '{/message}',
@@ -49,10 +49,12 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			})
 		},
 		onApproveAction: function (e) {
-			debugger
+		
 			if (e === "OK") {
 				var t = this;
 				var i = this.getView().getModel();
+				var viewModel1 = this.getModel("detailView");
+				viewModel1.setProperty("/busy", true);
 				i.callFunction("/ApplyDecision", {
 					method: "POST",
 					urlParameters: {
@@ -61,8 +63,9 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 						Comment: this.getModel("detailView").getProperty("/message")
 					},
 					success: function (e, i) {
+						viewModel1.setProperty("/busy", false);
 						if (e.ActionsSuccessfull === "X") {
-							o.show("Vendor Invoice Approved");
+							o.show("Service Entry Sheet Approved");
 							t.getRouter().navTo("master", true);
 							var r = t.getOwnerComponent();
 							var s = r.oListSelector._oList;
@@ -71,8 +74,10 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 						} else {
 							n.error(e.MsgToUsr)
 						}
+						
 					},
 					error: function (e) {
+						viewModel1.setProperty("/busy", false);
 						n.error("Error Occured")
 					}
 				})
@@ -91,7 +96,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 						var box = new sap.m.VBox({
       items: [
         new sap.m.Text({
-          text: "Do you want to Reject Invoice?"
+          text: "Do you want to Reject Service Entry Sheet?"
         }),
         new sap.m.TextArea({
           value: '{/message}',
@@ -124,7 +129,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 					},
 					success: function (e, i) {
 						if (e.ActionsSuccessfull === "X") {
-							o.show("Vendor Invoice Rejected");
+							o.show("Service Entry Sheet Rejected");
 							t.getRouter().navTo("master", true);
 							var r = t.getOwnerComponent();
 							var s = r.oListSelector._oList;
@@ -187,7 +192,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			}.bind(this))
 		},
 		_bindView: function (entityPath) {
-					console.log("Hi");
+
 			var t = this.getModel("detailView");
 			t.setProperty("/busy", false);
 			this.getView().bindElement({
@@ -239,6 +244,18 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			});
 			t.setProperty("/busy", true);
 			t.setProperty("/delay", e)
+		},
+		onLineItemSelection:function(oEvent){
+			var e = !a.system.phone;
+			var oContext = oEvent.getSource().getBindingContext();
+	
+					
+			this.getRouter().navTo("object2", {
+				objectId1: oContext.getProperty("WorkitemID"),
+				objectId2: oContext.getProperty("SesNumber"),
+				objectId3: oContext.getProperty("PackageNo"),
+				objectId4: oContext.getProperty("Line"),
+			}, e)
 		}
 	})
 });

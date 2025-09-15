@@ -23,13 +23,14 @@
 					</Toolbar>
 				</infoToolbar>
 				<items>
-					<ObjectListItem type="{= ${device>/system/phone} ? 'Active' : 'Inactive'}" press="onSelectionChange" title="{SupplierName}"
+					<ObjectListItem type="{= ${device>/system/phone} ? 'Active' : 'Inactive'}" press="onSelectionChange" title="{ShortText}"
 						number="{ parts:[{path:'Value'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
 						 numberUnit="{Currency}">
 						<attributes>
 							<ObjectAttribute text="{SesNumber}"/>
 							<ObjectAttribute text="{CreatedByName}"/>
-							<ObjectAttribute text="Substitute for {SubstitutingForName}" visible="{path:'SubstitutingForName',formatter:'.formatter.isSubstitution'}"/>
+							<ObjectAttribute text="{SupplierName}"/>
+							
 						</attributes>
 						<firstStatus>
 							<ObjectStatus

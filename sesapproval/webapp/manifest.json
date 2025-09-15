@@ -107,6 +107,14 @@
 						"master",
 						"object"
 					]
+				},
+          {
+					"pattern": "WorkflowTaskCollectionSet/{objectId1}/{objectId2}/{objectId3}/{objectId4}",
+					"name": "object2",
+					"target": [
+						"master",
+						"object2"
+					]
 				}
       ],
       "targets": {
@@ -120,6 +128,11 @@
 					"viewName": "Detail",
 					"viewId": "detail",
 					"viewLevel": 2
+				},
+        	"object2": {
+					"viewName": "LineItem",
+					"viewId": "lineitem",
+					"viewLevel": 3
 				},
 				"detailObjectNotFound": {
 					"viewName": "DetailObjectNotFound",

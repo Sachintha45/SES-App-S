@@ -3,11 +3,11 @@
 	<semantic:DetailPage id="page" navButtonPress="onNavBack" showNavButton="{device>/system/phone}" title="{i18n>detailTitle}"
 		busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
 		<semantic:content>
-			<ObjectHeader id="objectHeader" title="{SupplierName}" number="{ parts:[{path:'NetValue'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+			<ObjectHeader id="objectHeader" title="{ShortText}" number="{ parts:[{path:'TotalValue'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
 				numberUnit="{Currency}">
 				<attributes>
+					<ObjectAttribute text="{SupplierName}"/>
 					<ObjectAttribute text="{CreatedByID}"/>
-					<ObjectAttribute text="Substitute for {SubstitutingForName}" visible="{path:'SubstitutingForName',formatter:'.formatter.isSubstitution'}"/>
 				</attributes>
 				<statuses>
 					<ObjectStatus
@@ -26,12 +26,20 @@
 								<Text text="{PONumber}/{POLineItem}"/>
 								<Label text="Short Text"/>
 								<Text text="{ShortText}"/>
+								<Label text="PRsp. Intern."/>
+								<Text text="{PRspIntern}"/>
+								<Label text="PRsp. Extern."/>
+								<Text text="{PRspExtern}"/>
+								<Label text="Period"/>
+								<Text text="{Period}"/>
 								<Label text="Document Date"/>
 								<Text text="{path:'DocumentDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
 								<Label text="Posting Date"/>
 								<Text text="{path:'PostingDate',type:'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy', strictParsing: true , UTC: true}}"/>
-								<Label text="Company Code"/>
-								<Text text="{CompanyCode} "/>
+								<Label text="Net Value Incl  Tax"/>
+								<Text text="{ parts:[{path:'NetValueIncTax'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true} }"/>
+								<Label text="Total Value"/>
+								<Text text="{ parts:[{path:'TotalValue'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true} }"/>
 								<Label text="Long Text"/>
 								<Text text="{LongText}"/>
 							</f:content>
@@ -71,10 +79,13 @@
 				</headerToolbar>
 				<columns>
 					<Column>
-						<Text text="Description"/>
+						<Text text="Line"/>
 					</Column>
 					<Column>
-						<Text text="Plant"/>
+						<Text text="Service No."/>
+					</Column>
+					<Column>
+						<Text text="Short Text"/>
 					</Column>
 					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Right">
 						<Text text="Quantity"/>
@@ -84,13 +95,15 @@
 					</Column>
 				</columns>
 				<items>
-					<ColumnListItem>
+					<ColumnListItem type="Navigation" press="onLineItemSelection">
 						<cells>
-							<ObjectIdentifier title="{PoText}"/>
-							<Text text="{PlantName} ({Plant})"/>
-							<ObjectNumber number="{Quantity}" unit="{Unit}"/>
-							<ObjectNumber number="{ parts:[{path:'Value'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+							<ObjectIdentifier title="{path: 'Line', formatter: '.formatter.removeLeadingZeros'}"/>
+							<Text text="{ServiceNo}"/>
+							<Text text="{ShortText}"/>
+							<ObjectNumber number="{Quantity}" unit="{UOM}"/>
+							<ObjectNumber number="{ parts:[{path:'GrossPrice'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
 								unit="{Currency}"/>
+								
 						</cells>
 					</ColumnListItem>
 				</items>

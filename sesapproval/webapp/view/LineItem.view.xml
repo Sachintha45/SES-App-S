@@ -1,0 +1,70 @@
+<mvc:View controllerName="lion.ses.approval.sesapproval.controller.LineItem" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:semantic="sap.m.semantic"
+	xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:f="sap.ui.layout.form">
+	<semantic:DetailPage id="page" navButtonPress="onNavBack" showNavButton="true" title="{i18n>detailTitle}"
+		busy="{itemView>/busy}" busyIndicatorDelay="{itemView>/delay}">
+		<semantic:content>
+        			<ObjectHeader id="objectHeader" title="{ShortText}" number="{ parts:[{path:'GrossPrice'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+				numberUnit="{Currency}">
+
+			</ObjectHeader>
+            		<f:SimpleForm id="sf1" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
+							emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="false">
+							<f:content>
+								<Label text="SES Number"/>
+								<Text text="{SesNumber}"/>
+                                <Label text="Line Number"/>
+								<Text text="{LineNumber}"/>
+                                <Label text="Service No"/>
+								<Text text="{ServiceNo}"/>
+                                <Label text="Quantity"/>
+								<Text text="{Quantity}"/>
+				
+				
+							</f:content>
+						</f:SimpleForm>
+            	  <Table id="lineItemsList" width="auto" items="{NavItemToItemAccnt}" updateFinished="onListUpdateFinished"
+				noDataText="{i18n>detailLineItemTableNoDataText}" busyIndicatorDelay="{detailView>/lineItemTableDelay}" class="sapUiResponsiveMargin">
+				<headerToolbar>
+					<Toolbar id="lineItemsToolbar">
+						<Title id="lineItemsHeader" text="{detailView>/lineItemListTitle}"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column>
+						<Text text="Cost Center"/>
+					</Column>
+					<Column>
+						<Text text="GL Account"/>
+					</Column>
+                    <Column>
+						<Text text="WBSElement"/>
+					</Column>
+                     <Column>
+						<Text text="Network"/>
+					</Column>
+                     <Column>
+						<Text text="Service Doc"/>
+					</Column>
+                    <Column>
+						<Text text="Fund Center"/>
+					</Column>
+			
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+		
+							<Text text="{CostCenter}"/>
+							<Text text="{GLAccount}"/>
+                            <Text text="{WBSElement}"/>
+                            <Text text="{Network}"/>
+                             <Text text="{ServiceDoc}"/>
+                             <Text text="{FundCenter}"/>
+								
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table> 
+        </semantic:content>
+	</semantic:DetailPage>
+</mvc:View>
