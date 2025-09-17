@@ -14,10 +14,11 @@ sap.ui.define([], function () {
 			return false
 		},
 		removeLeadingZeros: function (sValue) {
-    if (!sValue) {
-        return "";
+            if (!sValue) {
+             return "";
     }
-    return sValue.replace(/^0+/, "");  // strip leading zeros
-}
+             return sValue.replace(/^0+/, "");  // strip leading zeros
+        }
+		
 	}
 });

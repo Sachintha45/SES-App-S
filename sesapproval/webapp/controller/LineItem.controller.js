@@ -88,7 +88,10 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 				objectId1: this.workitemid,
 				objectId2: this.sesnumber,
 			}, e)
-		}
+		},
+		removeLeadingZeros: function (sValue) {
+    return sValue ? sValue.replace(/^0+/, "") : "";
+}
 
 	})
 });

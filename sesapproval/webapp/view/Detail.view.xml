@@ -40,12 +40,24 @@
 								<Text text="{ parts:[{path:'NetValueIncTax'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true} }"/>
 								<Label text="Total Value"/>
 								<Text text="{ parts:[{path:'TotalValue'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true} }"/>
+								<Label text="Reference"/>
+								<Text text="{reference}"/>
+								<Label text="Doc Text "/>
+								<Text text="{doctext}"/>
 								<Label text="Long Text"/>
 								<Text text="{LongText}"/>
+                                <Label text="Vendor Code"/>
+								<Text text="{SupplierID}"/>
+								<Label text="Vendor Name"/>
+								<Text text="{SupplierName}"/>
+								<Label text="Company Code"/>
+								<Text text="{CompanyCode}"/>
+								<Label text="Company Name"/>
+								<Text text="{CompanyCodeDescription}"/>
 							</f:content>
 						</f:SimpleForm>
 					</IconTabFilter>
-					<IconTabFilter id="iconTabBarFilter2" visible="{= ${NumberOfAttachments} > 0 }" count="{NumberOfAttachments}" icon="sap-icon://attachment"
+					<IconTabFilter id="iconTabBarFilter2" visible="{= ${NavHeaderToAttachments}.length > 0 }" count="{= ${NavHeaderToAttachments}.length }" icon="sap-icon://attachment"
 						tooltip="{i18n>detailIconTabBarAttachments}">
 						<content>
 							<List id="itemlist" mode="SingleSelectMaster" class="sapUiResponsiveMargin" width="auto" items="{ path : 'NavHeaderToAttachments' }"
@@ -78,17 +90,20 @@
 					</Toolbar>
 				</headerToolbar>
 				<columns>
-					<Column>
+					<Column width="4rem">
 						<Text text="Line"/>
 					</Column>
-					<Column>
+					<Column width="6rem">
 						<Text text="Service No."/>
 					</Column>
-					<Column>
+					<Column width="15rem">
 						<Text text="Short Text"/>
 					</Column>
 					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Right">
 						<Text text="Quantity"/>
+					</Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Right">
+						<Text text="Price Per Unit"/>
 					</Column>
 					<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Right">
 						<Text text="Amount"/>
@@ -97,10 +112,12 @@
 				<items>
 					<ColumnListItem type="Navigation" press="onLineItemSelection">
 						<cells>
-							<ObjectIdentifier title="{path: 'Line', formatter: '.formatter.removeLeadingZeros'}"/>
-							<Text text="{ServiceNo}"/>
+							<ObjectIdentifier title="{path: 'LineNumber', formatter: '.formatter.removeLeadingZeros'}"/>
+							<!-- <Text text="{ServiceNo}"/> -->
+							<Text text="{path: 'ServiceNo', formatter: '.formatter.removeLeadingZeros'}"/>
 							<Text text="{ShortText}"/>
 							<ObjectNumber number="{Quantity}" unit="{UOM}"/>
+						    <Text text="{ parts:[{path:'GrossPrice_Unit'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true} }"/>
 							<ObjectNumber number="{ parts:[{path:'GrossPrice'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
 								unit="{Currency}"/>
 								

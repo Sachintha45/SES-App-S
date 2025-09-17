@@ -29,7 +29,7 @@
 						<attributes>
 							<ObjectAttribute text="{SesNumber}"/>
 							<ObjectAttribute text="{CreatedByName}"/>
-							<ObjectAttribute text="{SupplierName}"/>
+							<ObjectAttribute text="{SupplierName}" class="longSupplierName" />
 							
 						</attributes>
 						<firstStatus>
