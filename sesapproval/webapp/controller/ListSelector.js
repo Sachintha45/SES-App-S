@@ -8,6 +8,7 @@ sap.ui.define(["sap/ui/base/Object"], function (t) {
 			this.oWhenListLoadingIsDone = new Promise(function (t, e) {
 				this._oWhenListHasBeenSet.then(function (i) {
 					i.getBinding("items").attachEventOnce("dataReceived", function (n) {
+
 						if (!n.getParameter("data")) {
 							e({
 								list: i,

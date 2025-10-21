@@ -41,9 +41,9 @@
 								<Label text="Total Value"/>
 								<Text text="{ parts:[{path:'TotalValue'},{path:'Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: true} }"/>
 								<Label text="Reference"/>
-								<Text text="{reference}"/>
+								<Text text="{Reference}"/>
 								<Label text="Doc Text "/>
-								<Text text="{doctext}"/>
+								<Text text="{DocText}"/>
 								<Label text="Long Text"/>
 								<Text text="{LongText}"/>
                                 <Label text="Vendor Code"/>
@@ -61,7 +61,7 @@
 						tooltip="{i18n>detailIconTabBarAttachments}">
 						<content>
 							<List id="itemlist" mode="SingleSelectMaster" class="sapUiResponsiveMargin" width="auto" items="{ path : 'NavHeaderToAttachments' }"
-								selectionChange="onAttchDownload">
+								itemPress="onAttchDownload">
 								<items>
 									<StandardListItem title="{FileName}" description="{FileSize} KB" icon="sap-icon://pdf-attachment" iconDensityAware="false" iconInset="true"
 										type="Navigation"/>

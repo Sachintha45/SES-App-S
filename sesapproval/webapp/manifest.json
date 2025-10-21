@@ -96,8 +96,8 @@
           "pattern": "",
           "name": "master",
           "target": [
-						"object",
-						"master"
+						"master",
+						"object"
 					]
         },
         {

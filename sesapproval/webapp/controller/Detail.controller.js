@@ -66,11 +66,38 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 						viewModel1.setProperty("/busy", false);
 						if (e.ActionsSuccessfull === "X") {
 							o.show("Service Entry Sheet Approved");
-							t.getRouter().navTo("master", true);
+							//t.getRouter().navTo("master", true);//Today
 							var r = t.getOwnerComponent();
 							var s = r.oListSelector._oList;
 							var a = s.getBinding("items");
-							a.refresh(true)
+							a.refresh(true);  
+							debugger;
+							// Replace the old promise with a new one for the next load
+							r.oListSelector.oWhenListLoadingIsDone = new Promise(function (resolve,reject) {
+       							 a.attachEventOnce("dataReceived", function () {
+								if(true){
+									 resolve({ list: s }); 
+									}else
+										{ reject({}); }
+           						 
+								 
+       							 });
+    							});
+						    r.oListSelector.oWhenListLoadingIsDone.then(function(result){
+								var aItems = result.list.getItems();
+								if (aItems.length > 0) {
+            							var oFirstItem = aItems[0];
+            							r.getRouter().navTo("object", {
+											objectId1: oFirstItem.getBindingContext().getProperty("WorkitemID"),
+											objectId2: oFirstItem.getBindingContext().getProperty("SesNumber"),
+										}, true);
+        						}else {
+									r.getRouter().getTargets().display("detailNoObjectsAvailable");
+								}
+							}.bind(this)).catch(function(error){}); 
+							//----------------------
+																																																																																
+			
 						} else {
 							n.error(e.MsgToUsr)
 						}
@@ -120,6 +147,8 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			if (e === "OK") {
 				var t = this;
 				var i = this.getView().getModel();
+				var viewModel1 = this.getModel("detailView");
+				viewModel1.setProperty("/busy", true);
 				i.callFunction("/ApplyDecision", {
 					method: "POST",
 					urlParameters: {
@@ -128,13 +157,33 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 						Comment: this.getModel("detailView").getProperty("/message")
 					},
 					success: function (e, i) {
+						viewModel1.setProperty("/busy", false);
 						if (e.ActionsSuccessfull === "X") {
 							o.show("Service Entry Sheet Rejected");
-							t.getRouter().navTo("master", true);
+							//t.getRouter().navTo("master", true);
 							var r = t.getOwnerComponent();
 							var s = r.oListSelector._oList;
 							var a = s.getBinding("items");
 							a.refresh(true)
+								// Replace the old promise with a new one for the next load
+							r.oListSelector.oWhenListLoadingIsDone = new Promise(function (resolve, reject) {
+       							 a.attachEventOnce("dataReceived", function () {
+           						 resolve({ list: s });
+       							 });
+    							});
+						    r.oListSelector.oWhenListLoadingIsDone.then(function(result){
+								var aItems = result.list.getItems();
+								if (aItems.length > 0) {
+            							var oFirstItem = aItems[0];
+            							r.getRouter().navTo("object", {
+											objectId1: oFirstItem.getBindingContext().getProperty("WorkitemID"),
+											objectId2: oFirstItem.getBindingContext().getProperty("SesNumber"),
+										}, true);
+        						}else {
+									r.getRouter().getTargets().display("detailNoObjectsAvailable");
+								}
+							}.bind(this));
+
 						} else {
 							n.error(e.MsgToUsr)
 						}
@@ -150,7 +199,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 		onAttchDownload: function (e) {
 			var t = e.getParameter("listItem").getBindingContext().getPath();
 			var i = this.getModel();
-			window.open("/sap/opu/odata/sap/ZSES_APPROVAL_SERVICES_SRV" + t + "/$value")
+			window.open("/sap/opu/odata/sap/ZSES_APPROVAL_SERVICES_SRV" + t + "/$value","_blank")
 		},
 		onShareInJamPress: function () {
 			var e = this.getModel("detailView"),
@@ -219,18 +268,22 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 				this.getOwnerComponent().oListSelector.clearMasterListSelection();
 				return
 			}
+			debugger;
 			var i = t.getPath();
 			var o = i.substring(0, i.lastIndexOf("/"));
-			var n = this.getResourceBundle(),
-				r = e.getModel().getObject(o),
-				s = r.WorkitemID,
-				a = r.InvoiceNo,
-				l = this.getModel("detailView");
+			var n = this.getResourceBundle();
+			var	r = e.getModel().getObject(o);
+			if(r !== undefined){
+				var s = r.WorkitemID;
+				var a = r.InvoiceNo;
+				var l = this.getModel("detailView");
 			this.getOwnerComponent().oListSelector.selectAListItem(o);
 			l.setProperty("/saveAsTileTitle", n.getText("shareSaveTileAppTitle", [a]));
 			l.setProperty("/shareOnJamTitle", a);
 			l.setProperty("/shareSendEmailSubject", n.getText("shareSendEmailObjectSubject", [s]));
 			l.setProperty("/shareSendEmailMessage", n.getText("shareSendEmailObjectMessage", [a, s, location.href]))
+			}
+		
 		},
 		_onMetadataLoaded: function () {
 			var e = this.getView().getBusyIndicatorDelay(),

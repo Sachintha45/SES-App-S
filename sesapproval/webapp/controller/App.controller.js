@@ -3,7 +3,7 @@
 	"use strict";
 	return e.extend("lion.ses.approval.sesapproval.controller.App", {
 		onInit: function () {
-			/*var e, n, o = this.getOwnerComponent().oListSelector,
+			var e, n, o = this.getOwnerComponent().oListSelector,
 				i = this.getView().getBusyIndicatorDelay();
 			e = new t({
 				busy: true,
@@ -18,8 +18,8 @@
 			o.attachListSelectionChange(function () {
 				this.byId("idAppControl").hideMaster()
 			}, this);
-			this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass())
-			*/
+			//this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass())
+			
 		}
 	})
 });

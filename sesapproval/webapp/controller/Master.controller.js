@@ -47,7 +47,26 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			this._applyFilterSearch()
 		},
 		onRefresh: function () {
-			this._oList.getBinding("items").refresh()
+			var oBinding = this._oList.getBinding("items");
+			oBinding.refresh();
+			var oList = this._oList;
+			this.getOwnerComponent().oListSelector.oWhenListLoadingIsDone =  new Promise(function (resolve, reject) {
+       							 oBinding.attachEventOnce("dataReceived", function () {
+           						 resolve({ list: oList });
+       							 });
+    							});
+				    this.getOwnerComponent().oListSelector.oWhenListLoadingIsDone.then(function(result){
+								var aItems = result.list.getItems();
+								if (aItems.length > 0 && !result.list.getSelectedItem()) {
+            							var oFirstItem = aItems[0];
+            							this.getOwnerComponent().getRouter().navTo("object", {
+											objectId1: oFirstItem.getBindingContext().getProperty("WorkitemID"),
+											objectId2: oFirstItem.getBindingContext().getProperty("SesNumber"),
+										}, true);
+        						}else if(aItems.length == 0 ){
+									this.getOwnerComponent().getRouter().getTargets().display("detailNoObjectsAvailable");
+								}
+							}.bind(this)); 		
 		},
 		onSort: function (t) {
 			var e = t.getSource().getSelectedItem().getKey(),
@@ -125,14 +144,50 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			})
 		},
 		_onMasterMatched: function () {
-			debugger
+
+			// New Insertion
+			var oListSelector = this.getOwnerComponent().oListSelector;
+	/* 		oListSelector ._oWhenListHasBeenSet = new Promise(function (t) {
+				this._fnResolveListHasBeenSet = t
+			}.bind(this)); */
+			oListSelector .oWhenListLoadingIsDone = new Promise(function (t, e) {
+				oListSelector ._oWhenListHasBeenSet.then(function (i) {
+					i.getBinding("items").attachEventOnce("dataReceived", function (n) {
+
+						if (!n.getParameter("data")) {
+							e({
+								list: i,
+								error: true
+							})
+						}
+						var s = i.getItems()[0];
+						if (s) {
+							t({
+								list: i,
+								firstListitem: s
+							})
+						} else {
+							e({
+								list: i,
+								error: false
+							})
+						}
+					})
+				})
+			}.bind(this))
+			//----------------
+
 			this.getOwnerComponent().oListSelector.oWhenListLoadingIsDone.then(function (t) {
+	
+				console.log(t.firstListitem.getBindingContext().getProperty("WorkitemID"));
 				if (t.list.getMode() === "None") {
 					return
 				}
-				var e = t.firstListitem.getBindingContext().getProperty("WorkitemID");
+				//var e = t.firstListitem.getBindingContext().getProperty("WorkitemID");
+				
 				this.getRouter().navTo("object", {
-					objectId: e
+					objectId1: t.firstListitem.getBindingContext().getProperty("WorkitemID"),
+					objectId2: t.firstListitem.getBindingContext().getProperty("SesNumber"),
 				}, true)
 			}.bind(this), function (t) {
 				if (t.error) {
@@ -147,6 +202,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 				objectId1: oListItem.getBindingContext().getProperty("WorkitemID"),
 				objectId2: oListItem.getBindingContext().getProperty("SesNumber"),
 			}, e)
+
 		},
 		_updateListItemCount: function (t) {
 			var e;
