@@ -43,7 +43,7 @@ sap.ui.define(["lion/ses/approval/sesapproval/controller/BaseController", "sap/u
 			this.getView().bindElement({
 				path: entityPath,
 				parameters: {
-					expand: "NavItemToItemAccnts"
+					expand: "NavItemToItemAccnt"
 				},
 				events: {
 					/*change: this._onBindingChange.bind(this),*/
